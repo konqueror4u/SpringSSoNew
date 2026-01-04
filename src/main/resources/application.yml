@@ -1,0 +1,33 @@
+server:
+  port: 9090
+spring:
+  cloud:
+    azure:
+      active-directory:
+        enabled: true
+        #authorization-clients:
+        # azure:
+        #    client-authentication-method: private_key_jwt
+        #    authorization-grant-type: authorization_code
+      profile:
+        tenant-id: <TenentId>
+      credential:
+        client-id: <ClientID>
+        client-secret: <ClientSecret>
+  security:
+    oauth2:
+      client:
+        provider:
+          azure:
+            issuer-uri: https://login.microsoftonline.com/<TenentId>/v2.0
+            user-name-attribute: name
+        registration:
+          azure:
+            provider: azure
+            client-id: <ClientID>
+            client-secret: <ClientSecret>
+            scope:
+              - openid
+              - email
+              - profile
+              - offline_access
